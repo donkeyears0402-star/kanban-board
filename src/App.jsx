@@ -8,6 +8,7 @@ import { v4 as uuidv4 } from "uuid";
 import Editable from "../components/Editable/Editable";
 import useLocalStorage from "use-local-storage";
 import "../bootstrap.css";
+import axios from "axios";
 function App() {
   const [data, setData] = useState(
     localStorage.getItem("kanban-board")
@@ -22,6 +23,20 @@ function App() {
     "theme",
     defaultDark ? "dark" : "light"
   );
+
+  const [holidays, setHolidays] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // 공휴일을 불러오는 부분: 화면이 처음 뜰 때 Nager.Date API로 올해 한국 공휴일을 받아 holidays에 넣음
+  useEffect(() => {
+    const year = new Date().getFullYear();
+    axios
+      .get(`https://date.nager.at/api/v3/PublicHolidays/${year}/KR`)
+      .then((response) => setHolidays(response.data))
+      .catch(() => setError("공휴일 정보를 불러오지 못했습니다"))
+      .finally(() => setLoading(false));
+  }, []);
 
   const switchTheme = () => {
     setTheme(theme === "light" ? "dark" : "light");
@@ -134,6 +149,8 @@ function App() {
     <DragDropContext onDragEnd={onDragEnd}>
       <div className="App" data-theme={theme}>
         <Navbar switchTheme={switchTheme} />
+        {loading && <p className="app_message">공휴일 정보를 불러오는 중...</p>}
+        {error && <p className="app_message">{error}</p>}
         <div className="app_outer">
           <div className="app_boards">
             {data.map((item) => (
@@ -147,6 +164,7 @@ function App() {
                 removeCard={removeCard}
                 removeBoard={removeBoard}
                 updateCard={updateCard}
+                holidays={holidays}
               />
             ))}
             <Editable
