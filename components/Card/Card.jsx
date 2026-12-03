@@ -50,7 +50,9 @@ const Card = (props) => {
             ref={provided.innerRef}
           >
             <div className="card__text">
-              <p>{props.title}</p>
+              <p className={props.card.completed ? "strike-through" : ""}>
+                {props.title}
+              </p>
               <MoreHorizontal
                 className="car__more"
                 onClick={() => {
@@ -67,7 +69,14 @@ const Card = (props) => {
 
             <div className="card__footer">
               {props.card.date && (
-                <div className={getDday(props.card.date).startsWith("D+") ? "overdue" : ""}>
+                <div
+                  className={
+                    !props.card.completed &&
+                    getDday(props.card.date).startsWith("D+")
+                      ? "overdue"
+                      : ""
+                  }
+                >
                   <Calendar />
                   <span>{getDday(props.card.date)}</span>
                 </div>
