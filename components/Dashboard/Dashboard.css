@@ -1,0 +1,23 @@
+.dashboard {
+  margin: 15px 2rem 0;
+  color: var(--text-color);
+}
+.dashboard__box {
+  background-color: var(--board-color);
+  border: 1px solid rgba(0, 0, 0, 0.125);
+  border-radius: 0.25rem;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dashboard__box strong {
+  font-size: 20px;
+}
+.dashboard__late {
+  color: red;
+}
+.dashboard__today {
+  margin: 8px 0 0;
+  font-size: 14px;
+}

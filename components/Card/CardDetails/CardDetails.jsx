@@ -29,6 +29,19 @@ export default function CardDetails(props) {
 
   // 마감일과 날짜가 같은 공휴일을 찾음 (없으면 undefined)
   const holiday = props.holidays.find((item) => item.date === values.date);
+
+  // 완료 버튼을 누르면 실행되는 함수: 완료 여부를 바꾸고 완료하면 오늘 날짜를 같이 저장함
+  const toggleComplete = () => {
+    if (values.completed) {
+      setValues({ ...values, completed: false, completedDate: "" });
+    } else {
+      setValues({
+        ...values,
+        completed: true,
+        completedDate: new Date().toDateString(),
+      });
+    }
+  };
   const Input = (props) => {
     return (
       <div className="">
@@ -277,6 +290,13 @@ export default function CardDetails(props) {
                 {holiday && (
                   <p className="holiday">마감일이 공휴일({holiday.localName})입니다</p>
                 )}
+
+                <button onClick={toggleComplete}>
+                  <span className="icon__sm">
+                    <Check />
+                  </span>
+                  {values.completed ? "완료 취소" : "완료"}
+                </button>
 
                 <button onClick={() => props.removeCard(props.bid, values.id)}>
                   <span className="icon__sm">

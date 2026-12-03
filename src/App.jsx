@@ -9,6 +9,7 @@ import Editable from "../components/Editable/Editable";
 import useLocalStorage from "use-local-storage";
 import "../bootstrap.css";
 import axios from "axios";
+import Dashboard from "../components/Dashboard/Dashboard";
 function App() {
   const [data, setData] = useState(
     localStorage.getItem("kanban-board")
@@ -151,6 +152,7 @@ function App() {
         <Navbar switchTheme={switchTheme} />
         {loading && <p className="app_message">공휴일 정보를 불러오는 중...</p>}
         {error && <p className="app_message">{error}</p>}
+        <Dashboard data={data} />
         <div className="app_outer">
           <div className="app_boards">
             {data.map((item) => (
