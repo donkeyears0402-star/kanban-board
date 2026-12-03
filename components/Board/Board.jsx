@@ -83,6 +83,7 @@ export default function Board(props) {
                 updateCard={props.updateCard}
                 removeCard={props.removeCard}
                 card={items}
+                holidays={props.holidays}
               />
             ))}
             {provided.placeholder}

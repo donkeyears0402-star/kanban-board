@@ -26,6 +26,9 @@ export default function CardDetails(props) {
   const [text, setText] = useState(values.title);
   const [labelShow, setLabelShow] = useState(false);
   const [dateShow, setDateShow] = useState(false);
+
+  // 마감일과 날짜가 같은 공휴일을 찾음 (없으면 undefined)
+  const holiday = props.holidays.find((item) => item.date === values.date);
   const Input = (props) => {
     return (
       <div className="">
@@ -270,6 +273,9 @@ export default function CardDetails(props) {
                     value={values.date || ""}
                     onChange={(e) => setValues({ ...values, date: e.target.value })}
                   />
+                )}
+                {holiday && (
+                  <p className="holiday">마감일이 공휴일({holiday.localName})입니다</p>
                 )}
 
                 <button onClick={() => props.removeCard(props.bid, values.id)}>

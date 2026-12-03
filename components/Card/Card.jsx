@@ -36,6 +36,7 @@ const Card = (props) => {
               card={props.card}
               bid={props.bid}
               removeCard={props.removeCard}
+              holidays={props.holidays}
             />
           )}
 

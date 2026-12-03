@@ -88,3 +88,9 @@
 .strike-through {
   text-decoration: line-through;
 }
+
+.holiday {
+  margin: 0;
+  font-size: 14px;
+  color: red;
+}
