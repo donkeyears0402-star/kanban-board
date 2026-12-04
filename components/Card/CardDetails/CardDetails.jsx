@@ -133,10 +133,7 @@ export default function CardDetails(props) {
   return (
     <Modal onClose={props.onClose}>
       <div className="local__bootstrap">
-        <div
-          className="container"
-          style={{ minWidth: "650px", position: "relative" }}
-        >
+        <div className="container" style={{ position: "relative" }}>
           <div className="row pb-4">
             <div className="col-12">
               <div className="d-flex align-items-center pt-3 gap-2">
@@ -155,11 +152,11 @@ export default function CardDetails(props) {
             </div>
           </div>
           <div className="row">
-            <div className="col-8">
+            <div className="col-12 col-md-8">
               <h6 className="text-justify">Label</h6>
               <div
                 className="d-flex label__color flex-wrap"
-                style={{ width: "500px", paddingRight: "10px" }}
+                style={{ paddingRight: "10px" }}
               >
                 {values.tags.length !== 0 ? (
                   values.tags.map((item) => (
@@ -257,7 +254,7 @@ export default function CardDetails(props) {
                 </div>
               </div>
             </div>
-            <div className="col-4">
+            <div className="col-12 col-md-4 pb-3">
               <h6>Add to card</h6>
               <div className="d-flex card__action__btn flex-column gap-2">
                 <button onClick={() => setLabelShow(true)}>

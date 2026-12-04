@@ -94,3 +94,10 @@
   font-size: 14px;
   color: red;
 }
+
+/* 태블릿·모바일 화면에서는 Add Task 입력칸을 넓게 씀 */
+@media (max-width: 767px) {
+  .task__editable {
+    width: 100%;
+  }
+}

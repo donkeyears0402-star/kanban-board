@@ -13,8 +13,10 @@
 }
 
 .modal__content {
-  /* overflow-y: auto; */
+  overflow-y: auto;
   max-height: 95vh;
+  width: 700px;
+  max-width: 95vw;
   background-color: var(--modal-color);
   border-radius: 3px;
   box-shadow: 1px 1px 20px rgba(0, 0, 0, 0.12);
